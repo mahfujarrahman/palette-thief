@@ -4,10 +4,10 @@
 :root {
   --bg: #080c14;
   --surface: #0d1525;
-  --border: rgba(219,53,69,0.12);
+  --border: rgba(255,0,0,0.12);
   --text: #f0f4f8;
   --muted: #5a6a82;
-  --accent: #db3545;
+  --accent: #ff0000;
   --radius: 14px;
   --swatch-h: 180px;
 }
@@ -45,7 +45,7 @@ body {
 
 .logo-icon {
   font-size: 28px;
-  background: linear-gradient(135deg, #db3545, #ff6b7a);
+  background: linear-gradient(135deg, #ff0000, #ff5555);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -56,7 +56,7 @@ h1 {
   font-size: 2rem;
   font-weight: 700;
   letter-spacing: -0.5px;
-  background: linear-gradient(135deg, #f0f4f8 0%, #db3545 100%);
+  background: linear-gradient(135deg, #f0f4f8 0%, #ff0000 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -92,7 +92,7 @@ h1 {
 
 .input-wrapper:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(219,53,69,0.15);
+  box-shadow: 0 0 0 3px rgba(255,0,0,0.15);
 }
 
 .color-preview-input {
@@ -144,7 +144,7 @@ h1 {
 }
 
 .picker-btn {
-  background: rgba(219,53,69,0.12);
+  background: rgba(255,0,0,0.12);
   border: none;
   border-radius: 40px;
   color: var(--accent);
@@ -159,7 +159,7 @@ h1 {
 }
 
 .picker-btn:hover {
-  background: rgba(219,53,69,0.22);
+  background: rgba(255,0,0,0.22);
   transform: scale(1.05);
 }
 
@@ -193,7 +193,7 @@ h1 {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
-  box-shadow: 0 2px 12px rgba(219,53,69,0.35);
+  box-shadow: 0 2px 12px rgba(255,0,0,0.35);
 }
 
 /* ── Palette Grid ─────────────────────────────────────────── */
@@ -342,7 +342,7 @@ h1 {
 .regen-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(219,53,69,0.12);
+  box-shadow: 0 0 0 3px rgba(255,0,0,0.12);
 }
 
 .regen-btn:active {
@@ -368,7 +368,7 @@ h1 {
   bottom: 32px;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
-  background: rgba(219,53,69,0.92);
+  background: rgba(255,0,0,0.92);
   color: #fff;
   padding: 10px 24px;
   border-radius: 50px;
