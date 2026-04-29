@@ -1,0 +1,395 @@
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f0f13;
+  --surface: #1a1a24;
+  --border: rgba(255,255,255,0.08);
+  --text: #f0f0f4;
+  --muted: #8888a0;
+  --accent: #a78bfa;
+  --radius: 14px;
+  --swatch-h: 180px;
+}
+
+html { font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px 80px;
+}
+
+/* ── App shell ────────────────────────────────────────────── */
+.app {
+  width: 100%;
+  max-width: 960px;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.logo-icon {
+  font-size: 28px;
+  background: linear-gradient(135deg, #a78bfa, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #f0f0f4 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+/* ── Input Section ────────────────────────────────────────── */
+.input-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 8px 8px 8px 16px;
+  width: 100%;
+  max-width: 420px;
+  transition: border-color 0.2s;
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(167,139,250,0.15);
+}
+
+.color-preview-input {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e06c75;
+  flex-shrink: 0;
+  margin-right: 10px;
+  border: 2px solid rgba(255,255,255,0.15);
+  transition: background 0.1s;
+}
+
+.hash {
+  color: var(--muted);
+  font-size: 1.1rem;
+  font-weight: 600;
+  user-select: none;
+  margin-right: 2px;
+}
+
+.hex-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 1.1rem;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  caret-color: var(--accent);
+  min-width: 0;
+}
+
+.hex-input::placeholder {
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+/* hidden native color picker */
+.color-picker-native {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.picker-btn {
+  background: rgba(167,139,250,0.12);
+  border: none;
+  border-radius: 40px;
+  color: var(--accent);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.picker-btn:hover {
+  background: rgba(167,139,250,0.22);
+  transform: scale(1.05);
+}
+
+/* ── Mode Tabs ────────────────────────────────────────────── */
+.mode-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tab {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 6px 16px;
+  transition: all 0.18s;
+}
+
+.tab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(167,139,250,0.35);
+}
+
+/* ── Palette Grid ─────────────────────────────────────────── */
+.palette-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+  min-height: 200px;
+}
+
+/* ── Swatch ───────────────────────────────────────────────── */
+.swatch {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+  position: relative;
+  animation: swatchIn 0.3s ease both;
+}
+
+.swatch:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+}
+
+.swatch.locked {
+  border: 2px solid rgba(255,255,255,0.55);
+}
+
+@keyframes swatchIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.swatch-color {
+  height: var(--swatch-h);
+  width: 100%;
+  transition: background 0.25s ease;
+  position: relative;
+}
+
+/* copy flash overlay */
+.swatch-color::after {
+  content: 'Copied!';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: rgba(0,0,0,0.35);
+  opacity: 0;
+  transition: opacity 0.15s;
+  backdrop-filter: blur(2px);
+}
+
+.swatch.copied .swatch-color::after {
+  opacity: 1;
+}
+
+.swatch-info {
+  padding: 10px 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.swatch-hex {
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: 0.9;
+}
+
+.swatch-label {
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+.lock-icon {
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+}
+
+.swatch:hover .lock-icon,
+.swatch.locked .lock-icon {
+  opacity: 1;
+}
+
+.swatch.locked .lock-icon {
+  color: #fbbf24;
+}
+
+.copy-icon {
+  flex-shrink: 0;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.15s;
+  display: flex;
+  align-items: center;
+}
+
+.swatch:hover .copy-icon {
+  opacity: 1;
+}
+
+/* ── Regenerate bar ───────────────────────────────────────── */
+.regenerate-bar {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.regen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 10px 22px;
+  transition: all 0.18s;
+}
+
+.regen-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(167,139,250,0.12);
+}
+
+.regen-btn:active {
+  transform: scale(0.97);
+}
+
+.regen-btn svg {
+  transition: transform 0.4s;
+}
+
+.regen-btn:hover svg {
+  transform: rotate(180deg);
+}
+
+.lock-hint {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* ── Toast ────────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(167,139,250,0.92);
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  backdrop-filter: blur(8px);
+  z-index: 999;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+  :root { --swatch-h: 140px; }
+  h1 { font-size: 1.5rem; }
+  .palette-container { grid-template-columns: repeat(2, 1fr); }
+}
